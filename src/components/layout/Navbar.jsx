@@ -1,8 +1,6 @@
-import { ECU_FACULTY_MENU, ECU_LOGO } from "../../data/faculties";
+import { ECU_FACULTY_MENU } from "../../data/faculties";
 
-function Logo({ alt }) {
-  return <img className="ecu-logo" src={ECU_LOGO} alt={alt} />;
-}
+const ECU_NAVBAR_LOGO = "https://ecu.edu.eg/wp-content/uploads/2022/04/logo_sticky.png";
 
 export default function Navbar({ lang, setLang, tx, onGoHome }) {
   const copy = tx[lang];
@@ -24,8 +22,7 @@ export default function Navbar({ lang, setLang, tx, onGoHome }) {
       <nav className="ecu-navbar">
         <div className="ecu-navbar__inner">
           <button type="button" className="ecu-brand" onClick={onGoHome}>
-            <Logo alt={copy.brand} />
-            <span className="ecu-brand__text">{copy.brand}</span>
+            <img src={ECU_NAVBAR_LOGO} alt={copy.brand} style={{ height: 48, width: 'auto' }} />
           </button>
           <div className="ecu-nav">
             <div className="ecu-nav__item">

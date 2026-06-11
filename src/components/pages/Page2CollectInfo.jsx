@@ -82,22 +82,16 @@ export default function Page2CollectInfo({ lang, tx, formData, setField, goTo })
               <div ref={chatEndRef} />
             </div>
             {!awaitConfirm && !chipQuestions[step] && !done && (
-              <div className="ecu-input-row ecu-voice-flow__input-row">
-                <input
-                  ref={inputRef}
-                  className="ecu-field"
-                  placeholder={copy.inputPlaceholder(step + 1)}
-                  value={voiceInput}
-                  onChange={(event) => setVoiceInput(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      submitAnswer(voiceInput);
-                    }
-                  }}
-                />
-                <button className="ecu-primary-button ecu-icon-button" type="button" onClick={() => submitAnswer(voiceInput)}>
-                  {tx[lang].common.next}
+              <div className="ecu-mic-area">
+                <button
+                  className="ecu-mic-button"
+                  type="button"
+                  aria-label="Speak your answer"
+                  onClick={() => submitAnswer(voiceInput || "...")}
+                >
+                  <i className="ti ti-microphone" aria-hidden="true" />
                 </button>
+                <p className="ecu-mic-hint">Tap the microphone and speak your answer</p>
               </div>
             )}
           </div>

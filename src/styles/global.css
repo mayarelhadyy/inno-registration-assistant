@@ -1674,26 +1674,56 @@ img {
   }
 }
 
+.ecu-mic-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+
+.ecu-mic-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ecu-red);
+  color: #fff;
+  font-size: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 24px rgba(192, 57, 43, 0.3);
+}
+
+.ecu-mic-button:hover {
+  background: var(--ecu-red-dark);
+  transform: scale(1.05);
+  box-shadow: 0 8px 32px rgba(192, 57, 43, 0.4);
+}
+
+.ecu-mic-button:active {
+  transform: scale(0.95);
+}
+
+.ecu-mic-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ecu-text);
+  font-weight: 500;
+}
+
 @media print {
-  .no-print,
-  .ecu-navbar,
-  .ecu-topbar,
-  .ecu-stepper,
-  .ecu-footer,
-  .ecu-spinner-mask {
-    display: none !important;
-  }
-
-  .ecu-page {
+  body * { visibility: hidden !important; }
+  #printForm, #printForm * { visibility: visible !important; }
+  #printForm {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
-  }
-
-  body {
-    background: #fff;
-  }
-
-  .ecu-print {
-    max-width: 100% !important;
     border: 2px solid #000 !important;
   }
 }
